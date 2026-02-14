@@ -1,0 +1,12 @@
+# Aliases
+alias rw='railway'
+alias rwd='railway dev'
+alias rwe='railway environment'
+alias rwec='railway environment config'
+alias rwlink='railway link'
+alias rwlogs='railway logs'
+alias rwopen='railway open'
+alias rwr='railway run'
+alias rwstatus='railway status'
+alias rwup='railway up'
+alias rwvars='railway variables'

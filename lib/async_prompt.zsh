@@ -1,6 +1,6 @@
 # The async code is taken from
-# https://github.com/zsh-users/zsh-autosuggestions/blob/master/src/async.zsh
-# https://github.com/woefe/git-prompt.zsh/blob/master/git-prompt.zsh
+# https://github.com/zsh-users/zsh-autosuggestions/blob/main/src/async.zsh
+# https://github.com/woefe/git-prompt.zsh/blob/main/git-prompt.zsh
 
 zmodload zsh/system
 autoload -Uz is-at-least

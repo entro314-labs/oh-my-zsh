@@ -97,7 +97,7 @@ esac
 ## Non-Color settings - set to 'true' to enable
 # Show the actual numeric return value rather than a cross symbol.
 : ${AGNOSTER_STATUS_RETVAL_NUMERIC:=false}
-# Show git working dir in the style "/git/root   master  relative/dir" instead of "/git/root/relative/dir   master"
+# Show git working dir in the style "/git/root   main  relative/dir" instead of "/git/root/relative/dir   main"
 : ${AGNOSTER_GIT_INLINE:=false}
 # Show the git branch status in the prompt rather than the generic branch symbol
 : ${AGNOSTER_GIT_BRANCH_STATUS:=true}

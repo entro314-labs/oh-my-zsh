@@ -430,7 +430,7 @@ __git-flow-config ()
                         --global'[Use global config file]'\
                         --system'[Use system config file]'\
                         --file'[Use given config file]'\
-                        ':option:(master develop feature hotfix release support versiontagprefix)'
+                        ':option:(main develop feature hotfix release support versiontagprefix)'
                 ;;
 
                 *)

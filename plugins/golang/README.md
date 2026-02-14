@@ -19,6 +19,7 @@ plugins=(... golang)
 | goe    | `go env`          | Prints Go environment information                             |
 | gof    | `go fmt`          | Gofmt formats (aligns and indents) Go programs.               |
 | gofa   | `go fmt ./...`    | Run go fmt for all packages in current directory, recursively |
+| gofw   | `gofmt -w`        | Rewrite files in place using gofmt                            |
 | gofx   | `go fix`          | Update packages to use a new API                              |
 | gog    | `go get`          | Downloads packages and then installs them to $GOPATH          |
 | goga   | `go get ./...`    | Installs all dependencies in current directory, recursively   |
@@ -39,3 +40,15 @@ plugins=(... golang)
 | gov    | `go vet`          | Vet examines Go source code and reports suspicious constructs |
 | gove   | `go version`      | Prints Go version                                             |
 | gow    | `go work`         | Work provides access to operations on workspaces              |
+
+## Everyday use cases
+
+- Build all packages: `go build ./...`
+- Format the module: `go fmt ./...`
+- Format files in place: `gofmt -w *.go`
+- Run tests: `go test ./...`
+- Tidy module dependencies: `go mod tidy`
+
+## Recent updates
+
+- Go release notes: https://go.dev/doc/devel/release

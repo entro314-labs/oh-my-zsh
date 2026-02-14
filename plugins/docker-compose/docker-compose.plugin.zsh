@@ -21,6 +21,8 @@ alias dcl="$dccmd logs"
 alias dclf="$dccmd logs -f"
 alias dclF="$dccmd logs -f --tail 0"
 alias dcpull="$dccmd pull"
+alias dcconfig="$dccmd config"
+alias dcimages="$dccmd images"
 alias dcstart="$dccmd start"
 alias dck="$dccmd kill"
 

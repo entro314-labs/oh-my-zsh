@@ -1,0 +1,10 @@
+# Aliases
+alias mvnci='mvn clean install'
+alias mvnciq='mvn clean install -DskipTests'
+alias mvncp='mvn clean package'
+alias mvnct='mvn clean test'
+alias mvndep='mvn dependency:tree'
+alias mvnprof='mvn help:active-profiles'
+alias mvnrun='mvn spring-boot:run'
+alias mvnup='mvn -U'
+alias mvnver='mvn -v'

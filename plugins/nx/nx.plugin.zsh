@@ -1,0 +1,10 @@
+# Aliases
+alias nxb='nx build'
+alias nxg='nx generate'
+alias nxgraph='nx graph'
+alias nxl='nx lint'
+alias nxr='nx run'
+alias nxrm='nx run-many'
+alias nxreset='nx reset'
+alias nxs='nx serve'
+alias nxtest='nx test'

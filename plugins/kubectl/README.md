@@ -17,7 +17,13 @@ plugins=(... kubectl)
 | kca      | `kubectl --all-namespaces`                              | The kubectl command targeting all namespaces                                                     |
 | kaf      | `kubectl apply -f`                                      | Apply a YML file                                                                                 |
 | kapk     | `kubectl apply -k`                                      | Apply a kustomization directory                                                                  |
+| kdiff    | `kubectl diff`                                          | Show differences between live and desired state                                                  |
+| kex      | `kubectl explain`                                       | Explain the fields for a resource                                                                |
 | keti     | `kubectl exec -ti`                                      | Drop into an interactive terminal on a container                                                 |
+| kdbg     | `kubectl debug`                                         | Debug a pod by running a debug container                                                         |
+| ktop     | `kubectl top`                                           | Display resource usage                                                                           |
+| ktopp    | `kubectl top pods`                                      | Display pod resource usage                                                                       |
+| ktopn    | `kubectl top nodes`                                     | Display node resource usage                                                                      |
 |          |                                                         | **Manage configuration quickly to switch contexts between local, dev and staging**               |
 | kcuc     | `kubectl config use-context`                            | Set the current-context in a kubeconfig file                                                     |
 | kcsc     | `kubectl config set-context`                            | Set a context entry in kubeconfig                                                                |

@@ -992,7 +992,7 @@ ZSHZ[FUNCTIONS]='_zshz_usage
 ############################################################
 # Unload function
 #
-# See https://github.com/agkozak/Zsh-100-Commits-Club/blob/master/Zsh-Plugin-Standard.adoc#unload-fun
+# See https://github.com/agkozak/Zsh-100-Commits-Club/blob/main/Zsh-Plugin-Standard.adoc#unload-fun
 #
 # Globals:
 #   ZSHZ

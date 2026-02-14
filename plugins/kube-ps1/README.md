@@ -29,7 +29,7 @@ AUR Package available at [https://aur.archlinux.org/packages/kube-ps1/](https://
 
 ### Oh My Zsh
 
-https://github.com/ohmyzsh/ohmyzsh
+https://github.com/entro314-labs/ohmyzsh
 
 kube-ps1 is included as a plugin in the oh-my-zsh project.  To enable it, edit your `~/.zshrc` and
 add the plugin:
@@ -179,7 +179,7 @@ If the font is not properly installed, and the glyph is not available, it will d
 
 ```sh
  echo -n "\ue7b7"
- 
+
 ```
 
 ## Customization

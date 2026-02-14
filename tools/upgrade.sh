@@ -114,7 +114,7 @@ supports_hyperlinks() {
   fi
 
   # Konsole supports hyperlinks, but it's an opt-in setting that can't be detected
-  # https://github.com/ohmyzsh/ohmyzsh/issues/10964
+  # https://github.com/entro314-labs/ohmyzsh/issues/10964
   # if [ -n "$KONSOLE_VERSION" ]; then
   #   return 0
   # fi
@@ -196,13 +196,13 @@ git remote -v | while read remote url extra; do
   case "$url" in
   git://github.com/robbyrussell/oh-my-zsh(|.git))
     # Update out-of-date "unauthenticated git protocol on port 9418" to https
-    git remote set-url "$remote" "https://github.com/ohmyzsh/ohmyzsh.git" ;;
+    git remote set-url "$remote" "https://github.com/entro314-labs/ohmyzsh.git" ;;
   https://github.com/robbyrussell/oh-my-zsh(|.git))
-    git remote set-url "$remote" "https://github.com/ohmyzsh/ohmyzsh.git" ;;
+    git remote set-url "$remote" "https://github.com/entro314-labs/ohmyzsh.git" ;;
   git@github.com:robbyrussell/oh-my-zsh(|.git))
-    git remote set-url "$remote" "git@github.com:ohmyzsh/ohmyzsh.git" ;;
-  https://github.com/ohmyzsh/ohmyzsh(|.git)) ;;
-  git@github.com:ohmyzsh/ohmyzsh(|.git)) ;;
+    git remote set-url "$remote" "git@github.com:entro314-labs/ohmyzsh.git" ;;
+  https://github.com/entro314-labs/ohmyzsh(|.git)) ;;
+  git@github.com:entro314-labs/ohmyzsh(|.git)) ;;
   *) continue ;;
   esac
 
@@ -225,11 +225,35 @@ git config receive.fsck.zeroPaddedFilemode ignore
 resetAutoStash=$(git config --bool rebase.autoStash 2>/dev/null)
 git config rebase.autoStash true
 
+_omz_default_branch() {
+  local remote=${1:-origin}
+  local branch
+
+  branch=$(command git symbolic-ref -q --short "refs/remotes/$remote/HEAD" 2>/dev/null)
+  branch=${branch#${remote}/}
+  if [[ -n "$branch" ]]; then
+    echo "$branch"
+    return 0
+  fi
+
+  if command git show-ref --verify --quiet "refs/remotes/$remote/main"; then
+    echo main
+    return 0
+  fi
+
+  if command git show-ref --verify --quiet "refs/remotes/$remote/master"; then
+    echo master
+    return 0
+  fi
+
+  echo master
+}
+
 local ret=0
 
 # repository settings
 remote=${"$(git config --local oh-my-zsh.remote)":-origin}
-branch=${"$(git config --local oh-my-zsh.branch)":-master}
+branch=${"$(git config --local oh-my-zsh.branch)":-$(_omz_default_branch "$remote")}
 
 # repository state
 last_head=$(git symbolic-ref --quiet --short HEAD || git rev-parse HEAD)

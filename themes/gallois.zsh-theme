@@ -125,7 +125,7 @@ function hg_prompt_info() {
 
     if [[ ! -z "$output" ]]; then
         local color="%{$fg[red]%}"
-    elif [[ "${branch}" == "master" || "${branch}" == "warm" ]]; then
+    elif [[ "${branch}" == "main" || "${branch}" == "warm" ]]; then
         local color="%{$fg[yellow]%}"
     else
         local color="%{$fg[green]%}"

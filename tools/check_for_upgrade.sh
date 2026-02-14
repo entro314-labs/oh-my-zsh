@@ -39,54 +39,80 @@ function current_epoch() {
   echo $(( EPOCHSECONDS / 60 / 60 / 24 ))
 }
 
-function is_update_available() {
+function _omz_default_branch() {
+  local remote=${1:-origin}
   local branch
-  branch=${"$(builtin cd -q "$ZSH"; git config --local oh-my-zsh.branch)":-master}
 
-  local remote remote_url remote_repo
+  branch=$(command git symbolic-ref -q --short "refs/remotes/$remote/HEAD" 2>/dev/null)
+  branch=${branch#${remote}/}
+  if [[ -n "$branch" ]]; then
+    echo "$branch"
+    return 0
+  fi
+
+  if command git show-ref --verify --quiet "refs/remotes/$remote/main"; then
+    echo main
+    return 0
+  fi
+
+  if command git show-ref --verify --quiet "refs/remotes/$remote/master"; then
+    echo master
+    return 0
+  fi
+
+  echo master
+}
+
+function is_update_available() {
+  local remote remote_url branch
   remote=${"$(builtin cd -q "$ZSH"; git config --local oh-my-zsh.remote)":-origin}
+  branch=${"$(builtin cd -q "$ZSH"; git config --local oh-my-zsh.branch)":-$(_omz_default_branch "$remote")}
+
   remote_url=$(builtin cd -q "$ZSH"; git config remote.$remote.url)
+  [[ -n "$remote_url" ]] || return 1
 
   local repo
   case "$remote_url" in
   https://github.com/*) repo=${${remote_url#https://github.com/}%.git} ;;
   git@github.com:*) repo=${${remote_url#git@github.com:}%.git} ;;
-  *)
-    # If the remote is not using GitHub we can't check for updates
-    # Let's assume there are updates
-    return 0 ;;
+  *) repo="" ;;
   esac
 
-  # If the remote repo is not the official one, let's assume there are updates available
-  [[ "$repo" = ohmyzsh/ohmyzsh ]] || return 0
-  local api_url="https://api.github.com/repos/${repo}/commits/${branch}"
+  local api_url=""
+  [[ -n "$repo" ]] && api_url="https://api.github.com/repos/${repo}/commits/${branch}"
 
-  # Get local HEAD. If this fails assume there are updates
+  # Get local HEAD. If this fails, skip update checks to avoid noisy prompts.
   local local_head
-  local_head=$(builtin cd -q "$ZSH"; git rev-parse $branch 2>/dev/null) || return 0
+  local_head=$(builtin cd -q "$ZSH"; git rev-parse "$branch" 2>/dev/null) \
+    || local_head=$(builtin cd -q "$ZSH"; git rev-parse HEAD 2>/dev/null) \
+    || return 1
 
-  # Get remote HEAD. If no suitable command is found assume there are updates
-  # On any other error, skip the update (connection may be down)
+  # Get remote HEAD via GitHub API when available, otherwise use git ls-remote.
   local remote_head
-  remote_head=$(
-    if (( ${+commands[curl]} )); then
-      curl --connect-timeout 2 -fsSL -H 'Accept: application/vnd.github.v3.sha' $api_url 2>/dev/null
-    elif (( ${+commands[wget]} )); then
-      wget -T 2 -O- --header='Accept: application/vnd.github.v3.sha' $api_url 2>/dev/null
-    elif (( ${+commands[fetch]} )); then
-      HTTP_ACCEPT='Accept: application/vnd.github.v3.sha' fetch -T 2 -o - $api_url 2>/dev/null
-    else
-      exit 0
-    fi
-  ) || return 1
+  if [[ -n "$api_url" ]]; then
+    remote_head=$(
+      if (( ${+commands[curl]} )); then
+        curl --connect-timeout 2 -fsSL -H 'Accept: application/vnd.github.v3.sha' "$api_url" 2>/dev/null
+      elif (( ${+commands[wget]} )); then
+        wget -T 2 -O- --header='Accept: application/vnd.github.v3.sha' "$api_url" 2>/dev/null
+      elif (( ${+commands[fetch]} )); then
+        HTTP_ACCEPT='Accept: application/vnd.github.v3.sha' fetch -T 2 -o - "$api_url" 2>/dev/null
+      else
+        exit 1
+      fi
+    ) || return 1
+  else
+    remote_head=$(command git ls-remote --heads "$remote_url" "refs/heads/$branch" 2>/dev/null | awk 'NR==1 {print $1}')
+    [[ -n "$remote_head" ]] || return 1
+  fi
 
   # Compare local and remote HEADs (if they're equal there are no updates)
   [[ "$local_head" != "$remote_head" ]] || return 1
 
   # If local and remote HEADs don't match, check if there's a common ancestor
-  # If the merge-base call fails, $remote_head might not be downloaded so assume there are updates
+  # If the merge-base call fails, skip updates to avoid noisy prompts
   local base
-  base=$(builtin cd -q "$ZSH"; git merge-base $local_head $remote_head 2>/dev/null) || return 0
+  base=$(builtin cd -q "$ZSH"; git merge-base $local_head $remote_head 2>/dev/null) || return 1
 
   # If the common ancestor ($base) is not $remote_head,
   # the local HEAD is older than the remote HEAD
@@ -187,7 +213,7 @@ function handle_update() {
     trap "
       ret=\$?
       unset update_mode
-      unset -f current_epoch is_update_available update_last_updated_file update_ohmyzsh handle_update 2>/dev/null
+      unset -f current_epoch _omz_default_branch is_update_available update_last_updated_file update_ohmyzsh handle_update 2>/dev/null
       command rm -rf '$ZSH/log/update.lock'
       return \$ret
     " EXIT INT QUIT
@@ -243,7 +269,7 @@ function handle_update() {
   }
 
   unset update_mode
-  unset -f current_epoch is_update_available update_last_updated_file update_ohmyzsh handle_update
+  unset -f current_epoch _omz_default_branch is_update_available update_last_updated_file update_ohmyzsh handle_update
 }
 
 case "$update_mode" in

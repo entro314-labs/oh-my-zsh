@@ -17,7 +17,7 @@ permissions:
 jobs:
   test:
     name: Test installer
-    if: github.repository == 'ohmyzsh/ohmyzsh'
+    if: github.repository == 'entro314-labs/ohmyzsh'
     runs-on: ${{ matrix.os }}
     strategy:
       matrix:
@@ -40,7 +40,7 @@ jobs:
 
   deploy:
     name: Deploy installer in install.ohmyz.sh
-    if: github.ref == 'refs/heads/master'
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     environment: vercel
     needs:

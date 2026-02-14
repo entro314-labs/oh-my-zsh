@@ -29,12 +29,18 @@ alias drs='docker container restart'
 alias dsta='docker stop $(docker ps -q)'
 alias dstp='docker container stop'
 alias dsts='docker stats'
+alias dsy='docker system'
+alias dsyd='docker system df'
+alias dsypr='docker system prune'
+alias dsyprf='docker system prune -af'
 alias dtop='docker top'
 alias dvi='docker volume inspect'
 alias dvls='docker volume ls'
 alias dvprune='docker volume prune'
 alias dxc='docker container exec'
 alias dxcit='docker container exec -it'
+alias dbx='docker buildx'
+alias dbxb='docker buildx build'
 
 if (( ! $+commands[docker] )); then
   return

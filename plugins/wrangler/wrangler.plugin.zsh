@@ -1,0 +1,13 @@
+# Aliases
+alias wr='wrangler'
+alias wrd='wrangler dev'
+alias wrdep='wrangler deploy'
+alias wrkv='wrangler kv'
+alias wrp='wrangler pages'
+alias wrpd='wrangler pages dev'
+alias wrpp='wrangler pages publish'
+alias wrpdd='wrangler pages deployment delete'
+alias wrppl='wrangler pages project list'
+alias wrpplj='wrangler pages project list --json'
+alias wrt='wrangler tail'
+alias wrwho='wrangler whoami'

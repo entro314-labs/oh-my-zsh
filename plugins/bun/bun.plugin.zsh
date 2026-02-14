@@ -1,3 +1,11 @@
+# Aliases
+alias bn='bun'
+alias bna='bun add'
+alias bnd='bun dev'
+alias bni='bun install'
+alias bnr='bun run'
+alias bnt='bun test'
+
 # If Bun is not found, don't do the rest of the script
 if (( ! $+commands[bun] )); then
   return

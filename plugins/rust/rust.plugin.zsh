@@ -1,3 +1,31 @@
+# Aliases
+alias cg='cargo'
+alias cga='cargo add'
+alias cgb='cargo build'
+alias cgbr='cargo build --release'
+alias cgc='cargo check'
+alias cgd='cargo doc'
+alias cgf='cargo fmt'
+alias cgi='cargo init'
+alias cgl='cargo clippy'
+alias cgn='cargo new'
+alias cgp='cargo publish'
+alias cgr='cargo run'
+alias cgrr='cargo run --release'
+alias cgrm='cargo remove'
+alias cgt='cargo test'
+alias cgu='cargo update'
+
+alias ru='rustup'
+alias ruc='rustup component'
+alias ruca='rustup component add'
+alias rucr='rustup component remove'
+alias rut='rustup target'
+alias ruta='rustup target add'
+alias rutr='rustup target remove'
+alias ruu='rustup update'
+alias ruv='rustup --version'
+
 if ! (( $+commands[rustup] && $+commands[cargo] )); then
   return
 fi

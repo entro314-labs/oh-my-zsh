@@ -1,0 +1,12 @@
+# Aliases
+alias px='pipx'
+alias pxi='pipx install'
+alias pxrm='pipx uninstall'
+alias pxl='pipx list'
+alias pxr='pipx run'
+alias pxup='pipx upgrade'
+alias pxua='pipx upgrade-all'
+alias pxe='pipx ensurepath'
+alias pxinj='pipx inject'
+alias pxuinj='pipx uninject'
+alias pxpip='pipx runpip'

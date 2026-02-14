@@ -9,9 +9,9 @@ To use it, add `git-prompt` to the plugins array in your zshrc file:
 plugins=(... git-prompt)
 ```
 
-You may also need to [customize your theme](https://github.com/ohmyzsh/ohmyzsh/issues/9395#issuecomment-1027130429) 
+You may also need to [customize your theme](https://github.com/entro314-labs/ohmyzsh/issues/9395#issuecomment-1027130429)
 to change the way the prompt is built. See the
-[OMZ wiki on customizing themes](https://github.com/ohmyzsh/ohmyzsh/wiki/Customization#overriding-and-adding-themes).
+[OMZ wiki on customizing themes](https://github.com/entro314-labs/ohmyzsh/wiki/Customization#overriding-and-adding-themes).
 
 See the [original repository](https://github.com/olivierverdier/zsh-git-prompt).
 
@@ -23,13 +23,13 @@ This plugin uses `python3`, so your host needs to have it installed.
 
 The prompt may look like the following:
 
-- `(master↑3|✚1)`: on branch `master`, ahead of remote by 3 commits, 1 file changed but not staged
+- `(main↑3|✚1)`: on branch `main`, ahead of remote by 3 commits, 1 file changed but not staged
 - `(status|●2)`: on branch `status`, 2 files staged
-- `(master|✚7…)`: on branch `master`, 7 files changed, some files untracked
-- `(master|✖2✚3)`: on branch `master`, 2 conflicts, 3 files changed
+- `(main|✚7…)`: on branch `main`, 7 files changed, some files untracked
+- `(main|✖2✚3)`: on branch `main`, 2 conflicts, 3 files changed
 - `(experimental↓2↑3|✔)`: on branch `experimental`; your branch has diverged by 3 commits, remote by 2 commits; the repository is otherwise clean
 - `(:70c2952|✔)`: not on any branch; parent commit has hash `70c2952`; the repository is otherwise clean
-- `(master|⚑2)`: on branch `master`, there are 2 stashed changes
+- `(main|⚑2)`: on branch `main`, there are 2 stashed changes
 
 ## Prompt Structure
 

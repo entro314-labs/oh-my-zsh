@@ -72,3 +72,17 @@ zstyle ':omz:plugins:yarn' berry yes
 | yuca<sup>`*`</sup> | `yarn global upgrade && yarn cache clean`                                                             | Upgrade global packages and clean yarn's global cache                              |
 | ydlx<sup>`b`</sup> | `yarn dlx`                                                                                            | Run a package in a temporary environment.                                          |
 | yn<sup>`b`</sup>   | `yarn node`                                                                                           | Run node with the hook already setup.                                              |
+
+## Everyday use cases
+
+- Install dependencies: `yarn install`
+- Add dependencies: `yarn add <pkg>`, `yarn add --dev <pkg>`
+- Run scripts: `yarn run <script>`
+- Workspaces commands: `yarn workspaces foreach -pt run build`
+- Execute one-off tools (Berry): `yarn dlx <pkg>`
+
+## Recent updates (as of 2026-02-11)
+
+- `@yarnpkg/cli@4.12.0`: npm web login support.
+- `@yarnpkg/cli@4.12.0`: fixed git clone args handling for `core.autocrlf=false`.
+- `@yarnpkg/cli@4.12.0`: JSON Schema fixes.

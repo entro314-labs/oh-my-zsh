@@ -1,7 +1,7 @@
 dependencies:
   plugins/gitfast:
     repo: felipec/git-completion
-    branch: master
+    branch: main
     version: tag:v2.2
     postcopy: |
       set -e
@@ -11,14 +11,14 @@ dependencies:
       rmdir src
   plugins/gradle:
     repo: gradle/gradle-completion
-    branch: master
+    branch: main
     version: a9d7c822e42cc6a5b028b59e46cffcc8e7bc1134
     precopy: |
       set -e
       find . ! -name _gradle ! -name LICENSE -delete
   plugins/history-substring-search:
     repo: zsh-users/zsh-history-substring-search
-    branch: master
+    branch: main
     version: 87ce96b1862928d84b1afe7c173316614b30e301
     precopy: |
       set -e
@@ -29,7 +29,7 @@ dependencies:
       test -e dependencies/OMZ-README.md && cat dependencies/OMZ-README.md >> README.md
   plugins/kube-ps1:
     repo: jonmosco/kube-ps1
-    branch: master
+    branch: main
     version: 0b0e6daf4197ecabb1ae4f2d46fb148a8e1e73e5
     precopy: |
       set -e
@@ -37,14 +37,14 @@ dependencies:
       test -e kube-ps1.sh && mv kube-ps1.sh kube-ps1.plugin.zsh
   plugins/wd:
     repo: mfaerevaag/wd
-    branch: master
+    branch: main
     version: tag:v0.10.1
     precopy: |
       set -e
       rm -r test
       rm install.sh tty.gif wd.1
   plugins/z:
-    branch: master
+    branch: main
     repo: agkozak/zsh-z
     version: cf9225feebfae55e557e103e95ce20eca5eff270
     precopy: |

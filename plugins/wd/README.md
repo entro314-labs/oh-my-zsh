@@ -6,11 +6,11 @@
 Why?
 Because `cd` seems inefficient when the folder is frequently visited or has a long path.
 
-![Demo](https://raw.githubusercontent.com/mfaerevaag/wd/master/tty.gif)
+![Demo](https://raw.githubusercontent.com/mfaerevaag/wd/main/tty.gif)
 
 ## Setup
 
-### [oh-my-zsh](https://github.com/ohmyzsh/ohmyzsh)
+### [oh-my-zsh](https://github.com/entro314-labs/ohmyzsh)
 
 `wd` comes bundled with oh-my-zsh!
 
@@ -80,18 +80,18 @@ zplug "mfaerevaag/wd", as:command, use:"wd.sh", hook-load:"wd() { . $ZPLUG_REPOS
 
 ### Automatic
 
-_Note: automatic install does not provide the manpage. It is also poor security practice to run remote code without first reviewing it, so you ought to look [here](https://github.com/mfaerevaag/wd/blob/master/install.sh)_
+_Note: automatic install does not provide the manpage. It is also poor security practice to run remote code without first reviewing it, so you ought to look [here](https://github.com/mfaerevaag/wd/blob/main/install.sh)_
 
 Run either command in your terminal:
 
 ```zsh
-curl -L https://github.com/mfaerevaag/wd/raw/master/install.sh | sh
+curl -L https://github.com/mfaerevaag/wd/raw/main/install.sh | sh
 ```
 
 or
 
 ```zsh
-wget --no-check-certificate https://github.com/mfaerevaag/wd/raw/master/install.sh -O - | sh
+wget --no-check-certificate https://github.com/mfaerevaag/wd/raw/main/install.sh -O - | sh
 ```
 
 ### Manual
@@ -192,8 +192,8 @@ wd ..
 wd ...
 ```
 
-This is a wrapper for the zsh's `dirs` function.  
-_You might need to add `setopt AUTO_PUSHD` to your `.zshrc` if you are not using [oh-my-zsh](https://github.com/ohmyzsh/ohmyzsh)._
+This is a wrapper for the zsh's `dirs` function.
+_You might need to add `setopt AUTO_PUSHD` to your `.zshrc` if you are not using [oh-my-zsh](https://github.com/entro314-labs/ohmyzsh)._
 
 * Remove warp point:
 

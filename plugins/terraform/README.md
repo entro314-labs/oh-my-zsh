@@ -26,7 +26,9 @@ plugins=(... terraform)
 | `tfd!`  | `terraform destroy -auto-approve`      |
 | `tfdp`  | `terraform destroy -parallelism=1`     |
 | `tff`   | `terraform fmt`                        |
+| `tffc`  | `terraform fmt -check`                 |
 | `tffr`  | `terraform fmt -recursive`             |
+| `tffcr` | `terraform fmt -check -recursive`      |
 | `tfi`   | `terraform init`                       |
 | `tfir`  | `terraform init -reconfigure`          |
 | `tfiu`  | `terraform init -upgrade`              |
@@ -39,6 +41,8 @@ plugins=(... terraform)
 | `tfsh`  | `terraform show`                       |
 | `tfw`   | `terraform workspace`                  |
 | `tfwl`  | `terraform workspace list`             |
+| `tfwnew`| `terraform workspace new`              |
+| `tfwdel`| `terraform workspace delete`           |
 | `tfws`  | `terraform workspace select`           |
 
 ## Prompt function

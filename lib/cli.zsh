@@ -161,6 +161,30 @@ function _omz::log {
   esac >&2
 }
 
+function _omz::git_default_branch {
+  local remote=${1:-origin}
+  local branch
+
+  branch=$(command git symbolic-ref -q --short "refs/remotes/$remote/HEAD" 2>/dev/null)
+  branch=${branch#${remote}/}
+  if [[ -n "$branch" ]]; then
+    echo "$branch"
+    return 0
+  fi
+
+  if command git show-ref --verify --quiet "refs/remotes/$remote/main"; then
+    echo main
+    return 0
+  fi
+
+  if command git show-ref --verify --quiet "refs/remotes/$remote/master"; then
+    echo master
+    return 0
+  fi
+
+  echo master
+}
+
 ## User-facing commands
 
 function _omz::help {
@@ -546,7 +570,7 @@ Usage: ${(j: :)${(s.::.)0#_}} <command> [options]
 Available commands:
 
   clean                       Delete all PR branches (ohmyzsh/pull-*)
-  test <PR_number_or_URL>     Fetch PR #NUMBER and rebase against master
+  test <PR_number_or_URL>     Fetch PR #NUMBER and rebase against default branch
 
 EOF
     return 1
@@ -608,33 +632,41 @@ function _omz::pr::test {
   }
 
 
-  # Fetch PR onto ohmyzsh/pull-<PR_NUMBER> branch and rebase against master
+  # Fetch PR onto ohmyzsh/pull-<PR_NUMBER> branch and rebase against default branch
   # If any of these operations fail, undo the changes made
   (
     set -e
     builtin cd -q "$ZSH"
 
-    # Get the ohmyzsh git remote
-    command git remote -v | while read remote url _; do
-      case "$url" in
-      https://github.com/ohmyzsh/ohmyzsh(|.git)) found=1; break ;;
-      git@github.com:ohmyzsh/ohmyzsh(|.git)) found=1; break ;;
-      esac
-    done
+    local remote remote_url repo base_branch
+    remote=${"$(git config --local oh-my-zsh.remote)":-origin}
+    remote_url=$(git config remote.$remote.url)
 
-    (( $found )) || {
-      _omz::log error "could not find the ohmyzsh git remote. Aborting..."
+    [[ -n "$remote_url" ]] || {
+      _omz::log error "could not determine git remote '$remote'. Aborting..."
       return 1
     }
 
-    # Check if Pull Request has the "testers needed" label
-    _omz::log info "checking if PR #$1 has the 'testers needed' label..."
+    case "$remote_url" in
+    https://github.com/*) repo=${${remote_url#https://github.com/}%.git} ;;
+    git@github.com:*) repo=${${remote_url#git@github.com:}%.git} ;;
+    *)
+      _omz::log error "unsupported remote for PR testing: $remote_url"
+      _omz::log error "only GitHub remotes are supported."
+      return 1
+      ;;
+    esac
+
+    base_branch=${"$(git config --local oh-my-zsh.branch)":-$(_omz::git_default_branch "$remote")}
+
+    # Check PR metadata (label check is only enforced for the upstream repo)
+    _omz::log info "checking PR #$1 metadata on GitHub..."
     local pr_json label label_id="MDU6TGFiZWw4NzY1NTkwNA=="
     pr_json=$(
       curl -fsSL \
         -H "Accept: application/vnd.github+json" \
         -H "X-GitHub-Api-Version: 2022-11-28" \
-        "https://api.github.com/repos/ohmyzsh/ohmyzsh/pulls/$1"
+        "https://api.github.com/repos/${repo}/pulls/$1"
     )
 
     if [[ $? -gt 0 || -z "$pr_json" ]]; then
@@ -642,26 +674,29 @@ function _omz::pr::test {
       return 1
     fi
 
-    # Check if the label is present with jq or grep
-    if (( $+commands[jq] )); then
-      label="$(command jq ".labels.[] | select(.node_id == \"$label_id\")" <<< "$pr_json")"
-    else
-      label="$(command grep "\"$label_id\"" <<< "$pr_json" 2>/dev/null)"
-    fi
-
-    # If a maintainer hasn't labeled the PR to test, explain the security risk
-    if [[ -z "$label" ]]; then
-      _omz::log warn "PR #$1 does not have the 'testers needed' label. This means that the PR"
-      _omz::log warn "has not been reviewed by a maintainer and may contain malicious code."
-
-      # Ask for explicit confirmation: user needs to type "yes" to continue
-      _omz::log prompt "Do you want to continue testing it? [yes/N] "
-      builtin read -r
-      if [[ "${REPLY:l}" != yes ]]; then
-        _omz::log error "PR test canceled. Please ask a maintainer to review and label the PR."
-        return 1
+    # Enforce the 'testers needed' label only for the upstream repo
+    if [[ "$repo" = entro314-labs/ohmyzsh ]]; then
+      # Check if the label is present with jq or grep
+      if (( $+commands[jq] )); then
+        label="$(command jq ".labels.[] | select(.node_id == \"$label_id\")" <<< "$pr_json")"
       else
-        _omz::log warn "Continuing to check out and test PR #$1. Be careful!"
+        label="$(command grep "\"$label_id\"" <<< "$pr_json" 2>/dev/null)"
+      fi
+
+      # If a maintainer hasn't labeled the PR to test, explain the security risk
+      if [[ -z "$label" ]]; then
+        _omz::log warn "PR #$1 does not have the 'testers needed' label. This means that the PR"
+        _omz::log warn "has not been reviewed by a maintainer and may contain malicious code."
+
+        # Ask for explicit confirmation: user needs to type "yes" to continue
+        _omz::log prompt "Do you want to continue testing it? [yes/N] "
+        builtin read -r
+        if [[ "${REPLY:l}" != yes ]]; then
+          _omz::log error "PR test canceled. Please ask a maintainer to review and label the PR."
+          return 1
+        else
+          _omz::log warn "Continuing to check out and test PR #$1. Be careful!"
+        fi
       fi
     fi
 
@@ -672,8 +707,8 @@ function _omz::pr::test {
       return 1
     }
 
-    # Rebase pull request branch against the current master
-    _omz::log info "rebasing PR #$1..."
+    # Rebase pull request branch against the current default branch
+    _omz::log info "rebasing PR #$1 onto $base_branch..."
     local ret gpgsign
     {
       # Back up commit.gpgsign setting: use --local to get the current repository
@@ -683,9 +718,9 @@ function _omz::pr::test {
       [[ $ret -ne 129 ]] || gpgsign=$(command git config commit.gpgsign 2>/dev/null)
       command git config commit.gpgsign false
 
-      command git rebase master ohmyzsh/pull-$1 || {
+      command git rebase "$base_branch" ohmyzsh/pull-$1 || {
         command git rebase --abort &>/dev/null
-        _omz::log warn "could not rebase PR #$1 on top of master."
+        _omz::log warn "could not rebase PR #$1 on top of $base_branch."
         _omz::log warn "you might not see the latest stable changes."
         _omz::log info "run \`zsh\` to test the changes."
         return 1
@@ -725,10 +760,10 @@ function _omz::pr::test {
 
 function _omz::shop {
   local shop_url="https://commitgoods.com/collections/oh-my-zsh"
-  
+
   _omz::log info "Opening Oh My Zsh shop in your browser..."
   _omz::log info "$shop_url"
-  
+
   open_command "$shop_url"
 }
 
@@ -892,7 +927,7 @@ function _omz::update {
   # Check if --unattended was passed
   [[ "$1" != --unattended ]] || {
     _omz::log error "the \`\e[2m--unattended\e[0m\` flag is no longer supported, use the \`\e[2mupgrade.sh\e[0m\` script instead."
-    _omz::log error "for more information see https://github.com/ohmyzsh/ohmyzsh/wiki/FAQ#how-do-i-update-oh-my-zsh"
+    _omz::log error "for more information see https://github.com/entro314-labs/ohmyzsh/wiki/FAQ#how-do-i-update-oh-my-zsh"
     return 1
   }
 

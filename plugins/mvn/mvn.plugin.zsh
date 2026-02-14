@@ -307,7 +307,7 @@ function listMavenCompletions {
     -cpu --check-plugin-updates
     -D --define
     -e --errors
-    -emp --encrypt-master-password
+    -emp --encrypt-main-password
     -ep --encrypt-password
     -f --file
     -fae --fail-at-end

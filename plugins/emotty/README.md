@@ -8,7 +8,7 @@ To use it, add emotty to the plugins array in your zshrc file:
 plugins=(... emotty)
 ```
 
-**NOTE:** it requires the [emoji plugin](https://github.com/ohmyzsh/ohmyzsh/tree/master/plugins/emoji).
+**NOTE:** it requires the [emoji plugin](https://github.com/entro314-labs/ohmyzsh/tree/main/plugins/emoji).
 
 ## Usage
 

@@ -10,4 +10,4 @@ plugins=(... thefuck)
 Press `ESC` twice to correct previous console command.
 
 ## Notes
-`Esc`-`Esc` key binding conflicts with [sudo](https://github.com/ohmyzsh/ohmyzsh/tree/master/plugins/sudo) plugin.
+`Esc`-`Esc` key binding conflicts with [sudo](https://github.com/entro314-labs/ohmyzsh/tree/main/plugins/sudo) plugin.

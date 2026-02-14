@@ -32,6 +32,20 @@ plugins=(... npm)
 | `npmrd` | `npm run dev`                | Run npm run dev                                                 |
 | `npmrb` | `npm run build`              | Run npm run build                                               |
 
+## Everyday use cases
+
+- Install dependencies: `npm install`
+- Clean install in CI: `npm ci`
+- Run a package script: `npm run <script>`
+- Audit for vulnerabilities: `npm audit`
+- Publish a package: `npm publish`
+
+## Recent updates (as of 2026-02-11)
+
+- `npm@11.9.0`: added `--allow-git` to config.
+- `npm@11.9.0`: improved non-TTY webauth error messages.
+- `npm@11.9.0`: dependency updates including `glob@13.0.1`, `minimatch@10.1.2`, and `tar@7.5.7`.
+
 ## `npm install` / `npm uninstall` toggle
 
 The plugin adds a function that toggles between `npm install` and `npm uninstall` in

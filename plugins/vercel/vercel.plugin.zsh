@@ -1,0 +1,12 @@
+# Aliases
+alias vc='vercel'
+alias vcd='vercel dev'
+alias vce='vercel env'
+alias vcer='vercel env run'
+alias vcl='vercel logs'
+alias vclink='vercel link'
+alias vcp='vercel deploy'
+alias vcpd='vercel deploy --prod'
+alias vcpull='vercel pull'
+alias vci='vercel integration'
+alias vcia='vercel integration add'

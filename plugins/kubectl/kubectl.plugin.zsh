@@ -24,8 +24,18 @@ alias kaf='kubectl apply -f'
 # Apply a kustomization directory
 alias kapk='kubectl apply -k'
 
+# Diff and explain
+alias kdiff='kubectl diff'
+alias kex='kubectl explain'
+
 # Drop into an interactive terminal on a container
 alias keti='kubectl exec -t -i'
+
+# Debug and top
+alias kdbg='kubectl debug'
+alias ktop='kubectl top'
+alias ktopp='kubectl top pods'
+alias ktopn='kubectl top nodes'
 
 # Manage configuration quickly to switch contexts between local, dev ad staging.
 alias kcuc='kubectl config use-context'

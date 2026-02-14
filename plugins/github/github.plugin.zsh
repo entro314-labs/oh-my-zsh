@@ -5,7 +5,7 @@ fi
 
 # Functions #################################################################
 
-# Based on https://github.com/dbb/githome/blob/master/.config/zsh/functions
+# Based on https://github.com/dbb/githome/blob/main/.config/zsh/functions
 
 # empty_gh <NAME_OF_REPO>
 #
@@ -42,7 +42,7 @@ new_gh() { # [DIRECTORY]
     || return
   hub create \
     || return
-  git push -u origin master \
+  git push -u origin main \
     || return
 }
 
@@ -57,7 +57,7 @@ exist_gh() { # [DIRECTORY]
 
   hub create \
     || return
-  git push -u origin master
+  git push -u origin main
 }
 
 # git.io "GitHub URL"
