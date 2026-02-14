@@ -1,3 +1,33 @@
+## About this fork
+
+This repository is a **heavily modified fork** of the original
+[`ohmyzsh/ohmyzsh`](https://github.com/ohmyzsh/ohmyzsh) project.
+
+### Purpose
+
+This fork exists to support faster plugin evolution and experimentation while
+still providing a stable path for day-to-day users.
+
+It supports two usage models:
+
+1. Use this repository as your full Oh My Zsh framework.
+2. Use only the added/modified plugins (via `tools/sync-fork-plugins.sh`).
+
+### License, attribution, and upstream foundation
+
+- The original project is open source and licensed under MIT.
+- This fork remains under the same [MIT license](LICENSE.txt).
+- Original copyright and contributor attribution are preserved.
+- Significant portions are derived from upstream Oh My Zsh and continue to
+  acknowledge that project and its contributors.
+
+### Future direction
+
+- `main` remains the stable branch for end users.
+- `plugins/lab` is used for ongoing plugin experimentation and integration.
+- Plugin updates are promoted to `main` after validation and review.
+- Ongoing roadmap and plugin priorities are tracked in [PLUGIN_PLAN.md](PLUGIN_PLAN.md).
+
 <p align="center"><img src="https://s3.amazonaws.com/ohmyzsh/oh-my-zsh-logo.png" alt="Oh My Zsh"></p>
 
 Oh My Zsh is an open source, community-driven framework for managing your [zsh](https://www.zsh.org/) configuration.
